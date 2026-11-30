@@ -14,7 +14,7 @@ use Ibexa\Contracts\TwigComponents\Event\RenderSingleEvent;
 use Ibexa\Contracts\TwigComponents\Exception\InvalidArgumentException;
 use Ibexa\Contracts\TwigComponents\Renderer\RendererInterface;
 use Ibexa\TwigComponents\Component\Registry;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class DefaultRenderer implements RendererInterface
 {
