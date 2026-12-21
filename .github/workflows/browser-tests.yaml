@@ -7,14 +7,12 @@ on:
     pull_request: ~
 
 jobs:
-    browser-tests:
-        name: "Browser tests"
-        uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
+    twig-components:
+        name: "Browser tests (Cohesivo)"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
+        secrets: inherit
         with:
-            project-edition: 'oss'
-            test-suite:  '--profile=browser --suite=twig-components --config=vendor/ibexa/twig-components/behat_suites.php'
-        secrets:
-            SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-            AUTOMATION_CLIENT_ID: ${{ secrets.AUTOMATION_CLIENT_ID }}
-            AUTOMATION_CLIENT_INSTALLATION: ${{ secrets.AUTOMATION_CLIENT_INSTALLATION }}
-            AUTOMATION_CLIENT_SECRET: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
+            description: 'MySQL 8.0/Cohesivo'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            test-suite: '--profile=browser --suite=twig-components --config=vendor/ibexa/twig-components/behat_suites.php'
